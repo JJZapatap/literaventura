@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LiterAventuras · Lengua Castellana y Literatura</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <span class="float f1">📚</span><span class="float f2">✍️</span><span class="float f3">📝</span><span class="float f4">🎭</span><span class="float f5">🔤</span>
+  <div class="confetti" id="confetti"></div>
+  <div class="toast" id="toast"></div>
+
+  <main class="app">
+    <nav class="topbar">
+      <div class="brand">
+        <div class="brand-icon">📚</div>
+        <div><strong>LiterAventuras</strong><span>Lengua Castellana y Literatura con progreso</span></div>
+      </div>
+      <div class="top-actions">
+        <button class="secondary" onclick="openStudentList()">👧👦 Participantes</button>
+        <button class="teacherBtn" onclick="openTeacherPanel()">👩‍🏫 Panel Profe</button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="panel">
+        <span class="badge">Lectura · Escritura · Literatura · Ranking · LocalStorage</span>
+        <h1>LiterAventuras: mundos de palabras, cuentos y poesía</h1>
+        <p>Una aplicación gamificada para primaria y bachillerato donde los estudiantes clasifican palabras, corrigen ortografía, comprenden textos, ordenan historias y descubren recursos literarios.</p>
+        <div class="quote-strip"><div>🔤 Palabras que cobran vida</div><div>📖 Lecturas con retos</div><div>🏆 Progreso para el docente</div></div>
+      </div>
+      <aside class="student-card">
+        <h2>🧒 Participante</h2>
+        <div class="form-grid">
+          <div><label for="studentSelect">Seleccionar participante guardado</label><select id="studentSelect" onchange="selectExistingStudent()"><option value="">Nuevo participante</option></select></div>
+          <div><label for="studentName">Nombre</label><input id="studentName" placeholder="Ejemplo: Sofía" maxlength="36"></div>
+          <div><label for="studentGroup">Curso / grupo</label><input id="studentGroup" placeholder="Ejemplo: 5°A o 8°B" maxlength="36"></div>
+          <div><label for="studentLevel">Nivel de trabajo</label><select id="studentLevel"><option value="primaria">Primaria</option><option value="bachillerato">Bachillerato</option></select></div>
+          <div><label>Avatar literario</label><div class="avatar-row" id="avatarRow"></div></div>
+          <button class="primary" onclick="saveStudent()">✅ Guardar / iniciar</button>
+        </div>
+        <div class="student-status" id="studentStatus">👋 Registra o selecciona un participante para iniciar.</div>
+      </aside>
+    </section>
+
+    <section class="levelbar">
+      <button class="level-btn primary active" id="btnPrimaria" onclick="setLevel('primaria')">🌱 Primaria</button>
+      <button class="level-btn secondary" id="btnBachillerato" onclick="setLevel('bachillerato')">🚀 Bachillerato</button>
+    </section>
+    <section class="worlds" id="worldButtons"></section>
+
+    <section class="layout">
+      <div class="game-card">
+        <div class="game-head">
+          <div><div class="lesson-title" id="lessonTitle">🔤 Reino de las Palabras</div><div class="lesson-sub" id="lessonInstruction">Clasifica cada palabra según corresponda.</div></div>
+          <div class="pill">⭐ <span id="stars">0</span>/3</div>
+          <div class="pill">✅ <span id="hits">0</span>/<span id="total">0</span></div>
+        </div>
+        <div class="scene"><div class="cloud c1"></div><div class="cloud c2"></div><div class="library"></div><div class="shelf"></div><div class="book bA"></div><div class="book bB"></div><div class="book bC"></div><div class="book bD"></div><div class="book bE"></div><div id="activityHost"></div></div>
+      </div>
+      <aside class="side-card">
+        <h2>📊 Avance actual</h2>
+        <div class="stats"><div class="stat"><div class="label">Intentos</div><div class="value" id="tries">0</div></div><div class="stat"><div class="label">Puntos</div><div class="value" id="score">0</div></div><div class="stat"><div class="label">Mundos</div><div class="value" id="completedWorlds">0</div></div><div class="stat"><div class="label">Progreso</div><div class="value" id="progressPercent">0%</div></div></div>
+        <div class="feedback" id="feedback">🌟 Registra un participante y empieza a leer, clasificar y resolver.</div>
+        <div class="action-grid"><button class="primary" onclick="nextWorld()">➡️ Siguiente mundo</button><button class="soft" onclick="resetCurrentWorld()">🔄 Reiniciar mundo</button><button class="secondary" onclick="openStudentList()">🏆 Ver ranking</button></div>
+        <div class="progress-box"><div class="progress-title">🗺️ Avance por mundos</div><div class="bar"><span id="progressBar"></span></div><div class="world-progress" id="worldProgress"></div></div>
+      </aside>
+    </section>
+
+    <section class="info-card"><h2>📚 Propósito pedagógico</h2><div class="info-grid"><div><strong>🔤 Lengua:</strong> categorías gramaticales, ortografía, conectores y tipos de texto.</div><div><strong>📖 Lectura:</strong> comprensión literal, inferencial y organización de ideas.</div><div><strong>🎭 Literatura:</strong> géneros, figuras literarias, poesía y análisis textual.</div></div></section>
+  </main>
+
+  <div class="modal" id="teacherModal"><div class="modal-panel"><div class="modal-head"><div><strong>👩‍🏫 Panel docente LiterAventuras</strong><span>Listado de participantes, ranking y avance por nivel</span></div><button class="modal-close" onclick="closeTeacherPanel()">✕</button></div><div class="modal-body"><div class="teacher-login" id="teacherLogin"><label for="teacherPass">Clave docente</label><input id="teacherPass" type="password" placeholder="Clave: literatura123" onkeydown="if(event.key==='Enter') loginTeacher()"><button class="teacherBtn" onclick="loginTeacher()">🔓 Entrar</button><p>Clave editable dentro del código: <strong>literatura123</strong></p></div><div class="teacher-dashboard" id="teacherDashboard"><div class="dash-stats"><div><strong id="dashStudents">0</strong><span>Participantes</span></div><div><strong id="dashCompleted">0</strong><span>Mundos completados</span></div><div><strong id="dashStars">0</strong><span>Estrellas acumuladas</span></div><div><strong id="dashScore">0</strong><span>Puntos acumulados</span></div></div><div class="toolbar"><div><label for="teacherSearch">Buscar estudiante</label><input id="teacherSearch" placeholder="Nombre, grupo o mundo..." oninput="renderTeacherList()"></div><div><label for="teacherLevelFilter">Nivel</label><select id="teacherLevelFilter" onchange="renderTeacherList()"><option value="todos">Todos</option><option value="primaria">Primaria</option><option value="bachillerato">Bachillerato</option></select></div><div><label for="teacherSort">Ordenar</label><select id="teacherSort" onchange="renderTeacherList()"><option value="ranking">Mejor ranking</option><option value="progreso">Mayor progreso</option><option value="nombre">Nombre A-Z</option><option value="reciente">Más reciente</option></select></div><button class="secondary" onclick="exportCSV()">📄 CSV</button><button class="soft" onclick="exportJSON()">💾 JSON</button><button class="danger" onclick="clearAllData()">🗑️ Borrar todo</button></div><div class="students-grid" id="teacherList"></div><div class="empty" id="emptyTeacher">No hay participantes registrados todavía.</div></div></div></div></div>
+
+  <div class="modal" id="studentsModal"><div class="modal-panel"><div class="modal-head"><div><strong>👧👦 Participantes y ranking</strong><span>Vista rápida de avances guardados en este navegador</span></div><button class="modal-close" onclick="closeStudentList()">✕</button></div><div class="modal-body"><div class="students-grid" id="publicList"></div><div class="empty" id="emptyPublic">Aún no hay participantes registrados.</div></div></div></div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+
+<script
+  src='https://cdn.jotfor.ms/agent/embedjs/019a70b2c8b67b7cbff83d4c0209e19b77c1/embed.js?autoOpenChatIn=1'>
+</script>
+
+
+</html>
